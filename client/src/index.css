@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-wash font-body text-ink; }
+  h1, h2, h3, h4 { @apply font-display font-bold; }
+  :focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+}
+
+@layer components {
+  /* slightly uneven corners + flat offset shadow = looks cut out by hand */
+  .card {
+    @apply bg-white border-2 border-ink/80 p-4;
+    border-radius: 16px 12px 18px 12px;
+    box-shadow: 4px 4px 0 rgba(31, 122, 77, 0.35);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1 px-4 py-2 font-bold rounded-xl border-2 border-ink/80
+           transition active:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-saffron hover:bg-saffron-dark text-ink; }
+  .btn-green { @apply btn bg-leaf hover:bg-leaf-dark text-white; }
+  .btn-ghost { @apply btn bg-white hover:bg-leaf-soft; }
+  .btn-danger { @apply btn bg-white text-chilli border-chilli hover:bg-red-50; }
+  .input {
+    @apply w-full rounded-lg border-2 border-ink/30 bg-white px-3 py-2 focus:border-leaf focus:outline-none;
+  }
+  .label { @apply block text-sm font-bold mb-1; }
+  .chip { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold border border-ink/30 bg-white; }
+}
+
+/* the one animated thing: the pulsing dot on live countdowns */
+@keyframes beat { 0%,100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.5); opacity: .5 } }
+.beat { animation: beat 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .beat { animation: none; } }
